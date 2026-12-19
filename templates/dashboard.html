@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card card-wide">
+    <h1>Protected Dashboard</h1>
+    <p class="sub">Authenticated as <strong style="color:#fff;">{{ email }}</strong> via AWS Cognito.</p>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for cat, msg in messages %}<div class="flash flash-{{ cat }}">{{ msg }}</div>{% endfor %}
+    {% endwith %}
+
+    <div class="grid">
+        <div>
+            <label>Access Token (Active)</label>
+            <div class="token-box">{{ access_preview }}</div>
+        </div>
+        <div>
+            <label>Refresh Token</label>
+            <div class="token-box">{{ refresh_preview }}</div>
+        </div>
+    </div>
+
+    <form action="{{ url_for('refresh_token') }}" method="POST">
+        <button class="btn" type="submit">🔄 Refresh Access Token</button>
+    </form>
+    <a href="{{ url_for('logout') }}" class="btn btn-outline">Log Out</a>
+</div>
+{% endblock %}

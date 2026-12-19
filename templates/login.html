@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h1>Welcome Back</h1>
+    <p class="sub">Sign in to access your protected dashboard.</p>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for cat, msg in messages %}<div class="flash flash-{{ cat }}">{{ msg }}</div>{% endfor %}
+    {% endwith %}
+    <form method="POST">
+        <label>Email</label>
+        <input type="email" name="email" placeholder="you@example.com" required>
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Your password" required>
+        <button class="btn" type="submit">Sign In</button>
+    </form>
+    <p class="sub" style="text-align:center; margin-top:1.2rem; margin-bottom:0;">
+        New here? <a href="{{ url_for('signup') }}" style="color:#a5b4fc;">Create an account</a>
+    </p>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h1>Verify Your Email</h1>
+    <p class="sub">Enter the 6-digit code sent to your inbox.</p>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for cat, msg in messages %}<div class="flash flash-{{ cat }}">{{ msg }}</div>{% endfor %}
+    {% endwith %}
+    <form method="POST">
+        <label>Email</label>
+        <input type="email" name="email" value="{{ email }}" required>
+        <label>Verification Code</label>
+        <input type="text" name="code" placeholder="123456" required>
+        <button class="btn" type="submit">Verify Account</button>
+    </form>
+</div>
+{% endblock %}

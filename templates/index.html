@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card card-wide" style="text-align: center;">
+    <h1>Cloud Authentication, Simplified.</h1>
+    <p class="sub">A secure Flask web app powered by AWS Cognito featuring sign-up, email verification, protected routes, and JWT token refresh flows.</p>
+    <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+        <a href="{{ url_for('signup') }}" class="btn" style="width: auto; padding: 12px 28px;">Get Started</a>
+        <a href="{{ url_for('login') }}" class="btn btn-outline" style="width: auto; padding: 12px 28px; margin-top: 1.4rem;">Sign In</a>
+    </div>
+</div>
+{% endblock %}
